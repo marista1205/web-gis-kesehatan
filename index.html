@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthMap - Web GIS Surabaya</title>
+
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <link rel="stylesheet" href="style.css"/>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <div>
+                <h2>HealthMap</h2>
+                <span>WEB GIS SURABAYA</span>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MENU UTAMA</div>
+
+        <a href="#" class="menu-item active">
+            <i class="fa-solid fa-map-location-dot"></i>
+            Dashboard Peta
+        </a>
+
+        <a href="#daftar-lokasi" class="menu-item">
+            <i class="fa-solid fa-hospital"></i>
+            Fasilitas Kesehatan
+        </a>
+
+        <div class="sidebar-info">
+            <div class="info-icon">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <h3>Tentang HealthMap</h3>
+            <p>
+                Platform pemetaan digital untuk melihat persebaran
+                fasilitas kesehatan di Kota Surabaya.
+            </p>
+        </div>
+
+        <div class="sidebar-footer">
+            <i class="fa-solid fa-location-dot"></i>
+            Surabaya, Jawa Timur
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Peta Digital</h1>
+                <p>Informasi persebaran fasilitas kesehatan Kota Surabaya</p>
+            </div>
+
+            <div class="topbar-badge">
+                <span class="status-dot"></span>
+                Web GIS Aktif
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <span class="eyebrow">HEALTHCARE MAPPING SYSTEM</span>
+                <h2>Temukan Fasilitas Kesehatan<br>
+                    di Sekitar Kota Surabaya</h2>
+                <p>
+                    Jelajahi lokasi rumah sakit, puskesmas, dan klinik
+                    melalui peta digital interaktif.
+                </p>
+            </div>
+            <div class="welcome-icon">
+                <i class="fa-solid fa-hospital-user"></i>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-hospital"></i>
+                </div>
+                <div>
+                    <span>Total Lokasi</span>
+                    <h3 id="totalLokasi">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-house-medical"></i>
+                </div>
+                <div>
+                    <span>Rumah Sakit</span>
+                    <h3 id="totalRS">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fa-solid fa-house-chimney-medical"></i>
+                </div>
+                <div>
+                    <span>Puskesmas</span>
+                    <h3 id="totalPuskesmas">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fa-solid fa-stethoscope"></i>
+                </div>
+                <div>
+                    <span>Klinik</span>
+                    <h3 id="totalKlinik">0</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="map-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2><i class="fa-solid fa-map"></i> Peta Persebaran</h2>
+                    <p>Pilih marker untuk melihat informasi fasilitas kesehatan.</p>
+                </div>
+
+                <button class="location-button" onclick="resetMap()">
+                    <i class="fa-solid fa-crosshairs"></i>
+                    Lihat Semua
+                </button>
+            </div>
+
+            <div class="map-layout">
+
+                <div class="map-wrapper">
+                    <div id="map"></div>
+                    <div class="map-credit">
+                        © OpenStreetMap contributors
+                    </div>
+                </div>
+
+                <div class="location-panel" id="daftar-lokasi">
+                    <div class="panel-header">
+                        <h3>Daftar Lokasi</h3>
+                        <span id="jumlahDaftar">0 lokasi</span>
+                    </div>
+
+                    <div class="search-box">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput"
+                            placeholder="Cari fasilitas...">
+                    </div>
+
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="Semua">Semua</button>
+                        <button class="filter-btn" data-filter="Rumah Sakit">RS</button>
+                        <button class="filter-btn" data-filter="Puskesmas">PKM</button>
+                        <button class="filter-btn" data-filter="Klinik">Klinik</button>
+                    </div>
+
+                    <div id="locationList" class="location-list"></div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="legend-section">
+            <h3>Keterangan Peta</h3>
+
+            <div class="legend-items">
+                <div><span class="legend-dot red"></span> Rumah Sakit</div>
+                <div><span class="legend-dot orange"></span> Puskesmas</div>
+                <div><span class="legend-dot blue"></span> Klinik</div>
+                <div><span class="legend-line"></span> Polyline</div>
+                <div><span class="legend-area"></span> Polygon</div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 HealthMap | Web GIS Pemetaan Fasilitas Kesehatan Kota Surabaya</p>
+            <span>Built with Leaflet.js & OpenStreetMap</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
